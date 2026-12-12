@@ -1,0 +1,89 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="d" name="Potok DSP, część A: pozyskanie sygnału i kontrola jakości">
+    <mxGraphModel dx="533" dy="359" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="940" pageHeight="1500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t0_0" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=15;" value="&lt;b&gt;Potok DSP, część A: pozyskanie sygnału i kontrola jakości&lt;/b&gt;&lt;br&gt;Od próbek z czepka do decyzji, czy okno jest ważne. Parametry początkowe do potwierdzenia na danych pilotażowych." vertex="1">
+          <mxGeometry height="50" width="900" as="geometry" />
+        </mxCell>
+        <mxCell id="s0" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;arcSize=10;" value="Czepek EEG (BrainAccess MAXI)&lt;br&gt;Próbki EEG w µV, 250 Hz, do treningu kanały O1 i O2" vertex="1">
+          <mxGeometry height="85" width="380" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;arcSize=10;" value="Bufor i lokalny znacznik czasu odbioru (SDK nie dostarcza znaczników)&lt;br&gt;Wykrycie luki w ciągłości po numerach próbek" vertex="1">
+          <mxGeometry height="75" width="380" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="q1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;arcSize=10;" value="Kontrola jakości surowych próbek (osobno dla każdego kanału)&lt;br&gt;Nasycenie, sygnał płaski&lt;br&gt;Po luce i po starcie sesji: reset stanu filtra, okna nieważne do ustabilizowania" vertex="1">
+          <mxGeometry height="115" width="380" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;arcSize=10;" value="Filtr pasmowy 3 do 40 Hz&lt;br&gt;(Butterworth rzędu 4, przyczynowy)&lt;br&gt;Filtr notch 50 Hz (domyślnie włączony)" vertex="1">
+          <mxGeometry height="95" width="380" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;arcSize=10;" value="Okno 2 s, krok 64 próbki (około 0,26 s)" vertex="1">
+          <mxGeometry height="85" width="380" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="q2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;arcSize=10;" value="Kontrola jakości okna (osobno dla każdego kanału)&lt;br&gt;Amplituda (próg w µV jako parametr), skoki, udział mocy 30 do 40 Hz (heurystyka artefaktu mięśniowego)" vertex="1">
+          <mxGeometry height="100" width="380" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="d" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;Okno ważne?&lt;br&gt;(oba kanały przechodzą wszystkie kontrole)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="115" width="300" x="40" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="ok" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;" value="Okno ważne&lt;br&gt;dalej: diagram B" vertex="1">
+          <mxGeometry height="70" width="200" x="90" y="1015" as="geometry" />
+        </mxCell>
+        <mxCell id="inv" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;arcSize=10;" value="Okno nieważne&lt;br&gt;Przyczyna do invalid_reasons. Dalej: diagram B (neutralny wynik, przerwanie utrzymania celu)" vertex="1">
+          <mxGeometry height="100" width="360" x="470" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="log" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;arcSize=10;" value="Zapis: surowe EEG do pliku zawsze, odrzucone okna i ich przyczyny do bazy" vertex="1">
+          <mxGeometry height="80" width="360" x="470" y="1015" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" edge="1" parent="1" source="s0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontSize=12;labelBackgroundColor=#FFFFFF;" target="s1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" edge="1" parent="1" source="s1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontSize=12;labelBackgroundColor=#FFFFFF;" target="q1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" edge="1" parent="1" source="q1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontSize=12;labelBackgroundColor=#FFFFFF;" target="s2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" edge="1" parent="1" source="s2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontSize=12;labelBackgroundColor=#FFFFFF;" target="s3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a5" edge="1" parent="1" source="s3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontSize=12;labelBackgroundColor=#FFFFFF;" target="q2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a6" edge="1" parent="1" source="q2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontSize=12;labelBackgroundColor=#FFFFFF;" target="d" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a7" edge="1" parent="1" source="d" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontSize=12;labelBackgroundColor=#FFFFFF;" target="ok" value="tak">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a8" edge="1" parent="1" source="d" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontSize=12;labelBackgroundColor=#FFFFFF;" target="inv" value="nie">
+          <mxGeometry relative="1" x="-0.0038" as="geometry">
+            <Array as="points">
+              <mxPoint x="440" y="902.5" />
+              <mxPoint x="440" y="902.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a9" edge="1" parent="1" source="inv" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="log" value="odrzucone okna">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a10" edge="1" parent="1" source="s1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" target="log" value="surowe EEG">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="900" y="237" />
+              <mxPoint x="900" y="1055" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t0_1085" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;fontStyle=2;" value="Podstawowe techniki filtracji i segmentacji: Peng (2019), w: Hu i Zhang (red.), EEG Signal Processing and Feature Extraction, rozdz. 5. Pominięte w prototypie: epoki wokół bodźców, korekcja linii bazowej, ICA." vertex="1">
+          <mxGeometry height="90" width="380" y="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="t470_1135" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;" value="&lt;b&gt;Legenda.&lt;/b&gt; Linia ciągła: dane i sterowanie w sesji. Owal: połączenie z drugim diagramem. Ten sam potok (A i B do cechy x) służy kalibracji i sesji treningowej." vertex="1">
+          <mxGeometry height="70" width="360" x="470" y="1135" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

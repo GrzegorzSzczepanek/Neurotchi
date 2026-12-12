@@ -1,0 +1,114 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="d" name="Potok DSP, część B: cecha, normalizacja i feedback">
+    <mxGraphModel dx="1310" dy="884" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1170" pageHeight="1500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t0_0" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=15;" value="&lt;b&gt;Potok DSP, część B: cecha, normalizacja i feedback&lt;/b&gt;&lt;br&gt;Od ważnego okna do reakcji neuronka i nagrody. Parametry początkowe do potwierdzenia na danych pilotażowych." vertex="1">
+          <mxGeometry height="50" width="1130" as="geometry" />
+        </mxCell>
+        <mxCell id="okin" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;" value="Okno ważne&lt;br&gt;(z diagramu A)" vertex="1">
+          <mxGeometry height="60" width="340" x="300" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="invin" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;" value="Okno nieważne&lt;br&gt;(z diagramu A)" vertex="1">
+          <mxGeometry height="60" width="220" x="20" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="w" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;arcSize=10;" value="Estymacja widma (Welch)&lt;br&gt;Okno Hanna, segmenty 1 s (250 próbek), nakładanie 50%, nfft 512&lt;br&gt;Moc alfa 8 do 12 Hz, osobno dla każdego kanału" vertex="1">
+          <mxGeometry height="105" width="340" x="300" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="f" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;arcSize=10;" value="Cecha x = średnia po kanałach z ln((Pα + ε) / P0)&lt;br&gt;P0 = 1 µV² (stała jednostkowa)" vertex="1">
+          <mxGeometry height="80" width="340" x="300" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="z" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;arcSize=10;" value="Normalizacja odporna&lt;br&gt;z = (x − mediana) / max(1,4826 · MAD, s_min)&lt;br&gt;MAD: mediana bezwzględnych odchyleń od mediany" vertex="1">
+          <mxGeometry height="95" width="340" x="300" y="435" as="geometry" />
+        </mxCell>
+        <mxCell id="map" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;arcSize=10;" value="Mapowanie na poziom reakcji&lt;br&gt;u = clip((z − a) / (b − a), 0, 1)&lt;br&gt;a = −2, b = 2 (z = 0 daje poziom 0,5)" vertex="1">
+          <mxGeometry height="100" width="340" x="300" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="sm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;arcSize=10;" value="Wygładzanie wykładnicze&lt;br&gt;y = λ u + (1 − λ) y_poprzednie&lt;br&gt;Stan początkowy: wartość neutralna" vertex="1">
+          <mxGeometry height="95" width="340" x="300" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="rew" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;arcSize=10;" value="Warunek nagrody: y powyżej progu sesji przez 1,5 s&lt;br&gt;Po nagrodzie blokada kolejnej nagrody do spadku y poniżej progu&lt;br&gt;Nagroda: animacja i zdarzenie" vertex="1">
+          <mxGeometry height="105" width="340" x="300" y="835" as="geometry" />
+        </mxCell>
+        <mxCell id="log" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;arcSize=10;" value="Zapis: zdarzenia nagród i statystyki do bazy" vertex="1">
+          <mxGeometry height="65" width="340" x="300" y="990" as="geometry" />
+        </mxCell>
+        <mxCell id="bright" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;arcSize=10;" value="Reakcja neuronka (mimika, ruch, rozmiar)&lt;br&gt;Stała luminancja klatki" vertex="1">
+          <mxGeometry height="80" width="300" x="800" y="985" as="geometry" />
+        </mxCell>
+        <mxCell id="cal" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;dashed=1;fontSize=13;arcSize=8;" value="Kalibracja: ten sam potok, oczy otwarte, co najmniej 60 s&lt;br&gt;Pomijamy pierwsze 5 s. Warunek: co najmniej 90% okien ważnych, inaczej powtórka&lt;br&gt;Przebieg 1: mediana i MAD z x&lt;br&gt;Przebieg 2: rozkład y z tymi parametrami, próg sesji = percentyl 60&lt;br&gt;Oczy zamknięte 30 s: reaktywność alfa, powtórka gdy stosunek mocy &lt; 1,2" vertex="1">
+          <mxGeometry height="235" width="320" x="800" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" edge="1" parent="1" source="okin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontSize=12;labelBackgroundColor=#FFFFFF;" target="w" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" edge="1" parent="1" source="w" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontSize=12;labelBackgroundColor=#FFFFFF;" target="f" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" edge="1" parent="1" source="f" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontSize=12;labelBackgroundColor=#FFFFFF;" target="z" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" edge="1" parent="1" source="z" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontSize=12;labelBackgroundColor=#FFFFFF;" target="map" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a5" edge="1" parent="1" source="map" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontSize=12;labelBackgroundColor=#FFFFFF;" target="sm" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a6" edge="1" parent="1" source="sm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="rew" value="y vs próg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a7" edge="1" parent="1" source="sm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" target="bright" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="670" y="747" />
+              <mxPoint x="950" y="747" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a8" edge="1" parent="1" source="invin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=0.7;exitY=1;entryX=0;entryY=0.5;" target="sm" value="y := neutralne">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="174" y="747" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a9" edge="1" parent="1" source="invin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=0.3;exitY=1;entryX=0;entryY=0.5;" target="rew" value="przerwij utrzymanie">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="86" y="887" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a10" edge="1" parent="1" source="f" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.15;dashed=1;" target="cal" value="kalibracja: x">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="640" y="357.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a11" edge="1" parent="1" source="cal" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.85;entryX=1;entryY=0.5;dashed=1;" target="z" value="trening: mediana, MAD">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a12" edge="1" parent="1" source="cal" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=0.15;exitY=1;entryX=1;entryY=0.5;dashed=1;" target="rew" value="trening: próg sesji">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="880" y="565" />
+              <mxPoint x="880" y="887.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a13" edge="1" parent="1" source="rew" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#000000;fontSize=12;labelBackgroundColor=#FFFFFF;" target="log" value="zdarzenia">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t20_1085" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;" value="&lt;b&gt;Legenda.&lt;/b&gt; Linia ciągła: dane i sterowanie w sesji. Linia przerywana: powiązanie z kalibracją (kalibracja zbiera x z okien ważnych, trening używa jej wyników). Szare pole: kalibracja. Owal: połączenie z diagramem A." vertex="1">
+          <mxGeometry height="75" width="620" x="20" y="1085" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

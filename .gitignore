@@ -1,0 +1,17 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.log
+
+# binaria SDK BrainAccess (patrz README)
+vendor/
+
+# dane i nagrania
+datasets/
+scripts/brainaccess_probe/probe_dump*.csv
+scripts/brainaccess_probe/probe_meta*.json
+scripts/brainaccess_probe/disconnect_test.json
+
+# wyniki budowania i testow
+build-release/
+app/test/**/failures/

@@ -1,0 +1,66 @@
+@startuml
+title Interfejs EegSource i jego implementacje
+skinparam classAttributeIconSize 0
+hide empty members
+
+interface EegSource {
+  +items : Stream<StreamItem>
+  +start()
+  +stop()
+}
+
+abstract class StreamItem <<sealed>>
+
+class SegmentStart {
+  +info : StreamInfo
+}
+class EegPacket {
+  +firstSample : int
+  +tRecv : double
+  +samples : double[][]
+}
+class GapEvent {
+  +firstSample : int
+  +count : int
+}
+class DisconnectedEvent {
+  +reason : String
+  +tRecv : double
+}
+
+class StreamInfo {
+  +contract : int
+  +sourceId : String
+  +fs : int
+  +channels : List<Channel>
+  +chunkSize : int
+}
+class Channel {
+  +name : String
+  +unit : String
+}
+
+class BrainAccessAndroidSource
+class WebSocketSource
+class ReplaySource
+class MockSource
+
+EegSource <|.. BrainAccessAndroidSource
+EegSource <|.. WebSocketSource
+EegSource <|.. ReplaySource
+EegSource <|.. MockSource
+
+EegSource ..> StreamItem
+StreamItem <|-- SegmentStart
+StreamItem <|-- EegPacket
+StreamItem <|-- GapEvent
+StreamItem <|-- DisconnectedEvent
+SegmentStart --> StreamInfo
+StreamInfo *-- Channel
+
+note right of WebSocketSource
+  Backend (Python) ma własny adapter
+  SDK BrainAccess, poza tym diagramem.
+  Każdy StreamItem to jedna wiadomość JSON.
+end note
+@enduml
